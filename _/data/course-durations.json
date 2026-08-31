@@ -1,11 +1,11 @@
 {
-  "totalSeconds": 4009,
-  "pageCount": 15,
+  "totalSeconds": 1754,
+  "pageCount": 19,
   "pages": [
     {
       "module": "ROOT",
       "page": "index.adoc",
-      "seconds": 26
+      "seconds": 25
     },
     {
       "module": "LABENV",
@@ -13,64 +13,84 @@
       "seconds": 4
     },
     {
-      "module": "chapter1",
-      "page": "index.adoc",
-      "seconds": 9
+      "module": "introduction-to-red-hat-lightspeed",
+      "page": "introduction-to-red-hat-lightspeed.adoc",
+      "seconds": 35
     },
     {
-      "module": "chapter1",
-      "page": "section1.adoc",
-      "seconds": 3009
+      "module": "introduction-to-red-hat-lightspeed",
+      "page": "overview-of-lightwell-and-red-hat-ecosystem.adoc",
+      "seconds": 135
     },
     {
-      "module": "chapter1",
-      "page": "section2.adoc",
-      "seconds": 9
+      "module": "introduction-to-red-hat-lightspeed",
+      "page": "the-value-proposition-of-enterprise-open-source-velocity.adoc",
+      "seconds": 143
     },
     {
-      "module": "chapter1",
-      "page": "section3.adoc",
-      "seconds": 9
+      "module": "introduction-to-red-hat-lightspeed",
+      "page": "strategic-alignment-with-red-hat-product-portfolios.adoc",
+      "seconds": 138
     },
     {
-      "module": "chapter1",
-      "page": "tabs-demo.adoc",
-      "seconds": 20
+      "module": "accelerating-errata-delivery",
+      "page": "accelerating-errata-delivery.adoc",
+      "seconds": 41
     },
     {
-      "module": "chapter1",
-      "page": "collapsible-demo.adoc",
+      "module": "accelerating-errata-delivery",
+      "page": "understanding-the-software-supply-chain-challenges.adoc",
+      "seconds": 143
+    },
+    {
+      "module": "accelerating-errata-delivery",
+      "page": "leveraging-lightwell-to-reduce-patch-deployment-time.adoc",
+      "seconds": 155
+    },
+    {
+      "module": "accelerating-errata-delivery",
+      "page": "integrating-lightwell-with-red-hat-enterprise-linux-and-openshift.adoc",
+      "seconds": 166
+    },
+    {
+      "module": "accelerating-errata-delivery",
+      "page": "utilizing-red-hat-satellite-for-automated-infrastructure-updates.adoc",
+      "seconds": 146
+    },
+    {
+      "module": "enterprise-security-and-efficiency",
+      "page": "enterprise-security-and-efficiency.adoc",
       "seconds": 36
     },
     {
-      "module": "chapter1",
-      "page": "images.adoc",
-      "seconds": 841
+      "module": "enterprise-security-and-efficiency",
+      "page": "strengthening-the-open-source-supply-chain.adoc",
+      "seconds": 102
     },
     {
-      "module": "chapter2",
-      "page": "index.adoc",
-      "seconds": 9
+      "module": "enterprise-security-and-efficiency",
+      "page": "improving-operational-speed-for-enterprise-customers.adoc",
+      "seconds": 118
     },
     {
-      "module": "chapter2",
-      "page": "section1.adoc",
-      "seconds": 9
+      "module": "enterprise-security-and-efficiency",
+      "page": "sales-and-technical-support-resources-for-red-hat-lightspeed.adoc",
+      "seconds": 105
     },
     {
-      "module": "chapter3",
-      "page": "index.adoc",
-      "seconds": 9
+      "module": "hands-on-lab",
+      "page": "hands-on-lab.adoc",
+      "seconds": 21
     },
     {
-      "module": "chapter3",
-      "page": "section1.adoc",
-      "seconds": 9
+      "module": "hands-on-lab",
+      "page": "configuring-lightspeed-workflows-within-the-infrastructure.adoc",
+      "seconds": 132
     },
     {
-      "module": "chapter3",
-      "page": "section2.adoc",
-      "seconds": 9
+      "module": "hands-on-lab",
+      "page": "simulating-rapid-patch-deployment-using-lightwell-tools.adoc",
+      "seconds": 108
     },
     {
       "module": "appendix",

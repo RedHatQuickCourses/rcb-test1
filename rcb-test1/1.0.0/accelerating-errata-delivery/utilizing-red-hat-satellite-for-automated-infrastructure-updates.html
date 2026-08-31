@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Utilizing Red Hat Satellite for automated infrastructure updates :: Red Hat Lightspeed</title>
+    <link rel="prev" href="integrating-lightwell-with-red-hat-enterprise-linux-and-openshift.html">
+    <link rel="next" href="../enterprise-security-and-efficiency/enterprise-security-and-efficiency.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">Red Hat Lightspeed</a>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/REPLACEREPONAME/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rcb-test1" data-version="1.0.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Red Hat Lightspeed</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../introduction-to-red-hat-lightspeed/introduction-to-red-hat-lightspeed.html">Introduction to Red Hat Lightspeed</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../introduction-to-red-hat-lightspeed/overview-of-lightwell-and-red-hat-ecosystem.html">Overview of Lightwell and Red Hat ecosystem</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../introduction-to-red-hat-lightspeed/the-value-proposition-of-enterprise-open-source-velocity.html">The value proposition of enterprise open source velocity</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../introduction-to-red-hat-lightspeed/strategic-alignment-with-red-hat-product-portfolios.html">Strategic alignment with Red Hat product portfolios</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="accelerating-errata-delivery.html">Accelerating Errata Delivery</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="understanding-the-software-supply-chain-challenges.html">Understanding the software supply chain challenges</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="leveraging-lightwell-to-reduce-patch-deployment-time.html">Leveraging Lightwell to reduce patch deployment time</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="integrating-lightwell-with-red-hat-enterprise-linux-and-openshift.html">Integrating Lightwell with Red Hat Enterprise Linux and OpenShift</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="utilizing-red-hat-satellite-for-automated-infrastructure-updates.html">Utilizing Red Hat Satellite for automated infrastructure updates</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../enterprise-security-and-efficiency/enterprise-security-and-efficiency.html">Enterprise Security and Efficiency</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../enterprise-security-and-efficiency/strengthening-the-open-source-supply-chain.html">Strengthening the open source supply chain</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../enterprise-security-and-efficiency/improving-operational-speed-for-enterprise-customers.html">Improving operational speed for enterprise customers</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../enterprise-security-and-efficiency/sales-and-technical-support-resources-for-red-hat-lightspeed.html">Sales and technical support resources for Red Hat Lightspeed</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../hands-on-lab/hands-on-lab.html">Hands-on Lab</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/configuring-lightspeed-workflows-within-the-infrastructure.html">Configuring Lightspeed workflows within the infrastructure</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/simulating-rapid-patch-deployment-using-lightwell-tools.html">Simulating rapid patch deployment using Lightwell tools</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Red Hat Lightspeed</span>
+    <span class="version">1.0.0</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">Red Hat Lightspeed</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1.0.0</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Red Hat Lightspeed</a></li>
+    <li><a href="accelerating-errata-delivery.html">Accelerating Errata Delivery</a></li>
+    <li><a href="utilizing-red-hat-satellite-for-automated-infrastructure-updates.html">Utilizing Red Hat Satellite for automated infrastructure updates</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Utilizing Red Hat Satellite for automated infrastructure updates</h1>
+<h1 id="_utilizing_red_hat_satellite_for_automated_infrastructure_updates" class="sect0"><a class="anchor" href="#_utilizing_red_hat_satellite_for_automated_infrastructure_updates"></a>Utilizing Red Hat Satellite for Automated Infrastructure Updates</h1>
+<div class="paragraph">
+<p>In an enterprise environment, the speed at which you can respond to vulnerabilities is directly proportional to your operational efficiency. Integrating <strong>Red Hat Lightspeed</strong> with <strong>Red Hat Satellite</strong> transforms the reactive patching cycle into a proactive, automated workflow. By leveraging Satellite, organizations can bridge the gap between "patch availability" and "patch deployment," ensuring infrastructure security across physical, virtual, and cloud environments.</p>
+</div>
+<div class="sect1">
+<h2 id="_the_role_of_satellite_in_the_remediation_lifecycle"><a class="anchor" href="#_the_role_of_satellite_in_the_remediation_lifecycle"></a>The Role of Satellite in the Remediation Lifecycle</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Red Hat Satellite serves as the central management hub for your Red Hat Enterprise Linux (RHEL) infrastructure. When combined with Lightwell’s remediation intelligence, Satellite acts as the deployment engine that executes the updates identified by the Lightspeed workflow.</p>
+</div>
+<div class="paragraph">
+<p>Key advantages include:
+*   <strong>Centralized Content Management:</strong> Curate specific repositories, errata, and packages to ensure consistency across dev, test, and production environments.
+*   <strong>Policy-Driven Compliance:</strong> Automatically detect missing security updates and apply them based on predefined lifecycles.
+*   <strong>Scale and Orchestration:</strong> Orchestrate updates across heterogeneous environments, including bare metal, VMs, and cloud instances, ensuring that patch deployment occurs in a controlled, repeatable fashion.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_integrating_lightwell_with_satellite"><a class="anchor" href="#_integrating_lightwell_with_satellite"></a>Integrating Lightwell with Satellite</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To accelerate errata delivery, the integration process follows a streamlined pipeline:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Vulnerability Ingestion:</strong> Lightwell identifies a critical vulnerability and maps it to the necessary package update.</p>
+</li>
+<li>
+<p><strong>Notification &amp; Approval:</strong> Through the Remediation Lifecycle Management service, the update is flagged for your specific infrastructure.</p>
+</li>
+<li>
+<p><strong>Satellite Sync:</strong> Satellite synchronizes the updated repositories, making the package available for deployment.</p>
+</li>
+<li>
+<p><strong>Release Gate Promotion:</strong> Use Satellite Content Views to promote the tested packages through your environment stages (Dev &#8594; Test &#8594; Staging &#8594; Production).</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_hands_on_lab_configuring_automated_patching"><a class="anchor" href="#_hands_on_lab_configuring_automated_patching"></a>Hands-on Lab: Configuring Automated Patching</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This lab demonstrates how to trigger an update deployment via Red Hat Satellite after a vulnerability has been identified by the Lightwell workflow.</p>
+</div>
+<div class="sect2">
+<h3 id="_prerequisites"><a class="anchor" href="#_prerequisites"></a>Prerequisites</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>An active Red Hat Satellite instance with content hosts registered.</p>
+</li>
+<li>
+<p>The <code>satellite-maintain</code> and <code>hammer</code> CLI tools installed.</p>
+</li>
+<li>
+<p>Appropriate permissions to manage Content Views and Host Collections.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_1_create_a_remediation_content_view"><a class="anchor" href="#_step_1_create_a_remediation_content_view"></a>Step 1: Create a Remediation Content View</h3>
+<div class="paragraph">
+<p>Create a Content View to manage the specific errata identified by the Lightwell process.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash"># Create a new content view for the patch cycle
+hammer content-view create --name "Security-Patch-Cycle" --organization "Default_Org"
+
+# Add the relevant repository to the content view
+hammer content-view add-repository --name "Security-Patch-Cycle" --product "RHEL" --repository "RHEL-8-x86_64-BaseOS"</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_2_apply_errata_via_hammer_cli"><a class="anchor" href="#_step_2_apply_errata_via_hammer_cli"></a>Step 2: Apply Errata via Hammer CLI</h3>
+<div class="paragraph">
+<p>Once the Lightwell process reports a vulnerability, use the Satellite CLI to apply the specific errata to your target host collection.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash"># Identify the errata ID provided by Lightwell and apply it to a host collection
+hammer host-collection errata install --name "Production-Web-Servers" --errata "RHSA-2023:XXXX"</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_3_verify_deployment_and_operational_visibility"><a class="anchor" href="#_step_3_verify_deployment_and_operational_visibility"></a>Step 3: Verify Deployment and Operational Visibility</h3>
+<div class="paragraph">
+<p>Monitor the status of the job in the Satellite dashboard.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Navigate to <strong>Monitor &gt; Jobs</strong> in the Satellite UI.</p>
+</li>
+<li>
+<p>Observe the status of the remote execution job.</p>
+</li>
+<li>
+<p>The <strong>Operational Visibility</strong> service provided by Red Hat services will capture the success or failure of this file submission and update, providing you with a proactive report on your infrastructure&#8217;s health.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_best_practices_for_automation"><a class="anchor" href="#_best_practices_for_automation"></a>Best Practices for Automation</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Automate Release Gates:</strong> Utilize Satellite Content View versions to ensure that "Promote through release gates" becomes a single-click action rather than a manual administrative burden.</p>
+</li>
+<li>
+<p><strong>Threshold Management:</strong> Configure your Satellite "Subscription Manifest" to ensure that you are always entitled to the latest security updates identified by your Lightwell subscription.</p>
+</li>
+<li>
+<p><strong>Validation:</strong> Always run a "dry-run" deployment on a test host collection before pushing updates to production, utilizing Satellite&#8217;s <code>remote execution</code> capabilities to verify impact before full-scale rollout.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="integrating-lightwell-with-red-hat-enterprise-linux-and-openshift.html">Integrating Lightwell with Red Hat Enterprise Linux and OpenShift</a></span>
+  <span class="next"><a href="../enterprise-security-and-efficiency/enterprise-security-and-efficiency.html">Enterprise Security and Efficiency</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+  </body>
+</html>

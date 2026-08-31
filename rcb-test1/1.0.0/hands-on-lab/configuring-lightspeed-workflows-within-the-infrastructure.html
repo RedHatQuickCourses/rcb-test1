@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Configuring Lightspeed workflows within the infrastructure :: Red Hat Lightspeed</title>
+    <link rel="prev" href="hands-on-lab.html">
+    <link rel="next" href="simulating-rapid-patch-deployment-using-lightwell-tools.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">Red Hat Lightspeed</a>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/REPLACEREPONAME/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rcb-test1" data-version="1.0.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Red Hat Lightspeed</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../introduction-to-red-hat-lightspeed/introduction-to-red-hat-lightspeed.html">Introduction to Red Hat Lightspeed</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../introduction-to-red-hat-lightspeed/overview-of-lightwell-and-red-hat-ecosystem.html">Overview of Lightwell and Red Hat ecosystem</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../introduction-to-red-hat-lightspeed/the-value-proposition-of-enterprise-open-source-velocity.html">The value proposition of enterprise open source velocity</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../introduction-to-red-hat-lightspeed/strategic-alignment-with-red-hat-product-portfolios.html">Strategic alignment with Red Hat product portfolios</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../accelerating-errata-delivery/accelerating-errata-delivery.html">Accelerating Errata Delivery</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../accelerating-errata-delivery/understanding-the-software-supply-chain-challenges.html">Understanding the software supply chain challenges</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../accelerating-errata-delivery/leveraging-lightwell-to-reduce-patch-deployment-time.html">Leveraging Lightwell to reduce patch deployment time</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../accelerating-errata-delivery/integrating-lightwell-with-red-hat-enterprise-linux-and-openshift.html">Integrating Lightwell with Red Hat Enterprise Linux and OpenShift</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../accelerating-errata-delivery/utilizing-red-hat-satellite-for-automated-infrastructure-updates.html">Utilizing Red Hat Satellite for automated infrastructure updates</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../enterprise-security-and-efficiency/enterprise-security-and-efficiency.html">Enterprise Security and Efficiency</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../enterprise-security-and-efficiency/strengthening-the-open-source-supply-chain.html">Strengthening the open source supply chain</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../enterprise-security-and-efficiency/improving-operational-speed-for-enterprise-customers.html">Improving operational speed for enterprise customers</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../enterprise-security-and-efficiency/sales-and-technical-support-resources-for-red-hat-lightspeed.html">Sales and technical support resources for Red Hat Lightspeed</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="hands-on-lab.html">Hands-on Lab</a>
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="configuring-lightspeed-workflows-within-the-infrastructure.html">Configuring Lightspeed workflows within the infrastructure</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="simulating-rapid-patch-deployment-using-lightwell-tools.html">Simulating rapid patch deployment using Lightwell tools</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Red Hat Lightspeed</span>
+    <span class="version">1.0.0</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">Red Hat Lightspeed</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1.0.0</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Red Hat Lightspeed</a></li>
+    <li><a href="hands-on-lab.html">Hands-on Lab</a></li>
+    <li><a href="configuring-lightspeed-workflows-within-the-infrastructure.html">Configuring Lightspeed workflows within the infrastructure</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Configuring Lightspeed workflows within the infrastructure</h1>
+<h1 id="_configuring_lightspeed_workflows_within_the_infrastructure" class="sect0"><a class="anchor" href="#_configuring_lightspeed_workflows_within_the_infrastructure"></a>Configuring Lightspeed Workflows within the Infrastructure</h1>
+<div class="quoteblock abstract">
+<blockquote>
+This section provides a technical guide to integrating Lightwell-sourced artifacts into your existing Red Hat ecosystem. By configuring your infrastructure to consume validated content from the Lightwell Network, you establish a foundation for accelerated errata delivery and improved software supply chain integrity.
+</blockquote>
+</div>
+<div class="sect1">
+<h2 id="_prerequisites"><a class="anchor" href="#_prerequisites"></a>Prerequisites</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Before initiating workflow configuration, ensure your environment meets the following requirements:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Connectivity:</strong> Outbound access to Red Hat’s authenticated repositories.</p>
+</li>
+<li>
+<p><strong>Red Hat Satellite:</strong> Version 6.14 or later is recommended for seamless integration with secure, signed content streams.</p>
+</li>
+<li>
+<p><strong>Subscription Management:</strong> Proper entitlement to the Red Hat Lightspeed/Lightwell ecosystem.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_integrating_lightwell_with_red_hat_satellite"><a class="anchor" href="#_integrating_lightwell_with_red_hat_satellite"></a>Integrating Lightwell with Red Hat Satellite</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To automate the ingestion of validated content, you must configure your Satellite instance to recognize Lightwell as an external repository source.</p>
+</div>
+<div class="sect2">
+<h3 id="_step_1_establish_secure_connectivity"><a class="anchor" href="#_step_1_establish_secure_connectivity"></a>Step 1: Establish Secure Connectivity</h3>
+<div class="paragraph">
+<p>Create a connection to the Lightwell Network by defining a new Custom Repository within your Satellite Organization.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash"># Define the Lightwell repository parameters
+hammer repository create \
+  --name "Lightwell_Validated_Content" \
+  --organization "My_Org" \
+  --product "Red Hat Lightspeed" \
+  --content-type "yum" \
+  --url "https://cdn.redhat.com/content/lightwell/repo" \
+  --verify-ssl true</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_2_implement_signature_verification"><a class="anchor" href="#_step_2_implement_signature_verification"></a>Step 2: Implement Signature Verification</h3>
+<div class="paragraph">
+<p>The Lightwell Network provides signed artifacts to ensure provenance. Ensure your infrastructure is configured to reject unsigned packages.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Navigate to <strong>Content &gt; Content Credentials</strong>.</p>
+</li>
+<li>
+<p>Upload the GPG key associated with the Lightwell Network.</p>
+</li>
+<li>
+<p>Apply this credential to the "Lightwell_Validated_Content" repository to enforce verification during the synchronization process.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_configuring_automated_patch_workflows"><a class="anchor" href="#_configuring_automated_patch_workflows"></a>Configuring Automated Patch Workflows</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Once the repository is established, you can automate the flow of errata from Lightwell to your RHEL and OpenShift targets.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Content Views:</strong> Create a Content View in Satellite that includes the "Lightwell_Validated_Content" repository. This allows you to snapshot versions of your software supply chain for testing.</p>
+</li>
+<li>
+<p><strong>Lifecycle Environments:</strong> Promote your Content View from <code>Library</code> to <code>Development</code>, <code>QA</code>, and <code>Production</code> environments after validating that the packages meet your security baselines.</p>
+</li>
+<li>
+<p><strong>Host Collections:</strong> Assign target RHEL or OpenShift nodes to the Lifecycle Environment to trigger automated update cycles.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_hands_on_lab_simulating_rapid_patch_deployment"><a class="anchor" href="#_hands_on_lab_simulating_rapid_patch_deployment"></a>Hands-on Lab: Simulating Rapid Patch Deployment</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In this lab, you will trigger an automated update flow using a simulated vulnerability patch provided via Lightwell.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Ensure you are operating in a non-production test environment before executing patch updates.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>Objectives:</strong>
+* Sync a Lightwell patch package.
+* Deploy the update to a target RHEL node.
+* Verify the provenance and integrity of the installed package.</p>
+</div>
+<div class="paragraph">
+<p><strong>Steps:</strong></p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Sync Content:</strong> Manually trigger a synchronization of the Lightwell repository to pull down the latest validated artifacts.
+<code>hammer repository synchronize --name "Lightwell_Validated_Content" --organization "My_Org"</code></p>
+</li>
+<li>
+<p><strong>Apply Update:</strong> From the Satellite dashboard, select your test host and trigger an errata update:
+<code>hammer host errata apply --host "rhel-test-node" --errata-ids "RHSA-2024:XXXX"</code></p>
+</li>
+<li>
+<p><strong>Verify Provenance:</strong> Use the following command on the target host to confirm the package was signed by the Lightwell source:
+<code>rpm -qip /var/cache/yum/lightwell-repo/packages/example-patch.rpm</code></p>
+</li>
+<li>
+<p><strong>Validation:</strong> Review the output for the <code>Signature</code> field to confirm it matches the Red Hat Lightwell public key.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_troubleshooting_guidance"><a class="anchor" href="#_troubleshooting_guidance"></a>Troubleshooting Guidance</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Sync Failures:</strong> If synchronization fails, verify your Subscription Manager certificates. Lightwell content requires active entitlements.</p>
+</li>
+<li>
+<p><strong>GPG Key Mismatch:</strong> If packages fail to install, ensure that the <code>gpgcheck</code> parameter is set to <code>1</code> in the repository configuration and that the correct GPG key is imported into the host’s RPM database.</p>
+</li>
+<li>
+<p><strong>Network Latency:</strong> For large environments, use a Satellite Capsule to cache Lightwell content locally, reducing the load on the primary network gateway.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="hands-on-lab.html">Hands-on Lab</a></span>
+  <span class="next"><a href="simulating-rapid-patch-deployment-using-lightwell-tools.html">Simulating rapid patch deployment using Lightwell tools</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+  </body>
+</html>

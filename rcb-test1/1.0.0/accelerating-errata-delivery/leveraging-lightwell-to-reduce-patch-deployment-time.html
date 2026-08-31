@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Leveraging Lightwell to reduce patch deployment time :: Red Hat Lightspeed</title>
+    <link rel="prev" href="understanding-the-software-supply-chain-challenges.html">
+    <link rel="next" href="integrating-lightwell-with-red-hat-enterprise-linux-and-openshift.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">Red Hat Lightspeed</a>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/REPLACEREPONAME/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rcb-test1" data-version="1.0.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Red Hat Lightspeed</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../introduction-to-red-hat-lightspeed/introduction-to-red-hat-lightspeed.html">Introduction to Red Hat Lightspeed</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../introduction-to-red-hat-lightspeed/overview-of-lightwell-and-red-hat-ecosystem.html">Overview of Lightwell and Red Hat ecosystem</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../introduction-to-red-hat-lightspeed/the-value-proposition-of-enterprise-open-source-velocity.html">The value proposition of enterprise open source velocity</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../introduction-to-red-hat-lightspeed/strategic-alignment-with-red-hat-product-portfolios.html">Strategic alignment with Red Hat product portfolios</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="accelerating-errata-delivery.html">Accelerating Errata Delivery</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="understanding-the-software-supply-chain-challenges.html">Understanding the software supply chain challenges</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="leveraging-lightwell-to-reduce-patch-deployment-time.html">Leveraging Lightwell to reduce patch deployment time</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="integrating-lightwell-with-red-hat-enterprise-linux-and-openshift.html">Integrating Lightwell with Red Hat Enterprise Linux and OpenShift</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="utilizing-red-hat-satellite-for-automated-infrastructure-updates.html">Utilizing Red Hat Satellite for automated infrastructure updates</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../enterprise-security-and-efficiency/enterprise-security-and-efficiency.html">Enterprise Security and Efficiency</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../enterprise-security-and-efficiency/strengthening-the-open-source-supply-chain.html">Strengthening the open source supply chain</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../enterprise-security-and-efficiency/improving-operational-speed-for-enterprise-customers.html">Improving operational speed for enterprise customers</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../enterprise-security-and-efficiency/sales-and-technical-support-resources-for-red-hat-lightspeed.html">Sales and technical support resources for Red Hat Lightspeed</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../hands-on-lab/hands-on-lab.html">Hands-on Lab</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/configuring-lightspeed-workflows-within-the-infrastructure.html">Configuring Lightspeed workflows within the infrastructure</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/simulating-rapid-patch-deployment-using-lightwell-tools.html">Simulating rapid patch deployment using Lightwell tools</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Red Hat Lightspeed</span>
+    <span class="version">1.0.0</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">Red Hat Lightspeed</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1.0.0</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Red Hat Lightspeed</a></li>
+    <li><a href="accelerating-errata-delivery.html">Accelerating Errata Delivery</a></li>
+    <li><a href="leveraging-lightwell-to-reduce-patch-deployment-time.html">Leveraging Lightwell to reduce patch deployment time</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Leveraging Lightwell to reduce patch deployment time</h1>
+<h1 id="_leveraging_lightwell_to_reduce_patch_deployment_time" class="sect0"><a class="anchor" href="#_leveraging_lightwell_to_reduce_patch_deployment_time"></a>Leveraging Lightwell to reduce patch deployment time</h1>
+<div class="sect1">
+<h2 id="_the_remediation_gap"><a class="anchor" href="#_the_remediation_gap"></a>The Remediation Gap</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In modern enterprise environments, the distance between discovering a vulnerability and deploying a patch is often measured in months rather than days. While traditional vulnerability management tools excel at identification—generating Software Bill of Materials (SBOMs) and flagging CVEs—they often leave the actual "remediation path" to the customer.</p>
+</div>
+<div class="paragraph">
+<p>When the standard upstream upgrade path is disruptive, slow, or blocked by dependency conflicts, enterprises are forced into the high-maintenance burden of engineering and maintaining private patches. Lightwell fundamentally alters this dynamic by providing an enterprise-grade remediation path that bridges the gap between vulnerability identification and infrastructure deployment.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_reducing_deployment_friction"><a class="anchor" href="#_reducing_deployment_friction"></a>Reducing Deployment Friction</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Lightwell facilitates faster patch deployment by shifting the focus from "identifying" to "resolving and applying." It addresses the patch deployment lifecycle in three specific ways:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Pre-emptive Remediation:</strong> Lightwell ingests and resolves open-source vulnerabilities before official CVSS scores are even published. This allows security teams to build remediation plans based on operational priority rather than waiting on external scoring systems to trigger a workflow.</p>
+</li>
+<li>
+<p><strong>Operational Context Integration:</strong> By evaluating vulnerabilities based on your specific architecture, Lightwell helps avoid "patch fatigue." Instead of treating all vulnerabilities with the same urgency, it aligns remediation efforts with your specific compliance mandates, such as meeting strict SLAs for critical infrastructure.</p>
+</li>
+<li>
+<p><strong>Engineering Depth:</strong> Rather than requiring internal teams to manually rebuild or fork packages to bypass a broken upgrade path, Lightwell delivers validated patches backed by the combined engineering depth of Red Hat and IBM. This reduces the time-to-deployment by eliminating the need to internally test and qualify ad-hoc fixes.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_accelerating_the_pipeline"><a class="anchor" href="#_accelerating_the_pipeline"></a>Accelerating the Pipeline</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To minimize the time from patch availability to deployment, Lightwell integrates directly into the existing Red Hat ecosystem:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Ingestion:</strong> Lightwell identifies vulnerable dependencies within your application supply chain—including transitive dependencies, frameworks, and AI packages.</p>
+</li>
+<li>
+<p><strong>Validation:</strong> Patches are developed and validated within the Lightwell framework, ensuring compatibility before they reach your staging environment.</p>
+</li>
+<li>
+<p><strong>Deployment Orchestration:</strong> By utilizing the Red Hat portfolio (such as Red Hat Satellite for RHEL or OpenShift Operators), these validated patches are pushed through automated pipelines, drastically reducing the manual effort involved in individual server updates.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_hands_on_activity_configuring_the_remediation_workflow"><a class="anchor" href="#_hands_on_activity_configuring_the_remediation_workflow"></a>Hands-on Activity: Configuring the Remediation Workflow</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This lab demonstrates how to transition from a flagged vulnerability to a deployment-ready state using the Lightwell-integrated infrastructure.</p>
+</div>
+<div class="sect2">
+<h3 id="_prerequisites"><a class="anchor" href="#_prerequisites"></a>Prerequisites</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Access to a Red Hat Satellite environment.</p>
+</li>
+<li>
+<p>An active Lightwell membership configured for your organization.</p>
+</li>
+<li>
+<p>An OpenShift cluster with the Lightspeed operator installed.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_1_defining_the_sla_policy"><a class="anchor" href="#_step_1_defining_the_sla_policy"></a>Step 1: Defining the SLA Policy</h3>
+<div class="paragraph">
+<p>Before deployment, configure your remediation policy to prioritize critical components.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash"># Set the global remediation policy to prioritize CVSS 9.0+
+lightwell-cli policy set --severity critical --max-days 2
+# Verify the policy is active
+lightwell-cli policy show</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_2_syncing_lightwell_patches_to_satellite"><a class="anchor" href="#_step_2_syncing_lightwell_patches_to_satellite"></a>Step 2: Syncing Lightwell Patches to Satellite</h3>
+<div class="paragraph">
+<p>Once Lightwell generates a validated patch, ensure it is available in your Satellite content view.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>In the Satellite Web UI, navigate to <strong>Content &gt; Content Views</strong>.</p>
+</li>
+<li>
+<p>Select your production view and ensure the <strong>Lightwell Repository</strong> is enabled as a sync source.</p>
+</li>
+<li>
+<p>Trigger an immediate sync to pull the latest validated patches:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">hammer content-view version promote --content-view "Production-View" --organization "MyOrg"</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_3_simulating_a_rapid_deployment"><a class="anchor" href="#_step_3_simulating_a_rapid_deployment"></a>Step 3: Simulating a Rapid Deployment</h3>
+<div class="paragraph">
+<p>Simulate the deployment of a critical patch to a target RHEL node group using Satellite.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Identify the target host collection: <code>rhel-prod-web-servers</code>.</p>
+</li>
+<li>
+<p>Initiate the update process:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">hammer host-collection subscription update --name "rhel-prod-web-servers" --install-updates</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Monitor the deployment via the Satellite job history to ensure the Lightwell-patched package has successfully replaced the vulnerable version.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_troubleshooting_tip"><a class="anchor" href="#_troubleshooting_tip"></a>Troubleshooting Tip</h3>
+<div class="paragraph">
+<p>If a patch fails to deploy, check the Lightwell metadata logs:
+<code>lightwell-cli logs --vulnerability-id &lt;ID&gt; --format json</code>
+This will confirm if the patch dependency tree conflicts with any existing local configurations, allowing for immediate manual overrides if necessary.</p>
+</div>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="understanding-the-software-supply-chain-challenges.html">Understanding the software supply chain challenges</a></span>
+  <span class="next"><a href="integrating-lightwell-with-red-hat-enterprise-linux-and-openshift.html">Integrating Lightwell with Red Hat Enterprise Linux and OpenShift</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+  </body>
+</html>

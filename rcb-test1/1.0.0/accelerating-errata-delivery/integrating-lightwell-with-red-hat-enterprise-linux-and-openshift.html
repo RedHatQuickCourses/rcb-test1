@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Integrating Lightwell with Red Hat Enterprise Linux and OpenShift :: Red Hat Lightspeed</title>
+    <link rel="prev" href="leveraging-lightwell-to-reduce-patch-deployment-time.html">
+    <link rel="next" href="utilizing-red-hat-satellite-for-automated-infrastructure-updates.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">Red Hat Lightspeed</a>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/REPLACEREPONAME/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rcb-test1" data-version="1.0.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Red Hat Lightspeed</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../introduction-to-red-hat-lightspeed/introduction-to-red-hat-lightspeed.html">Introduction to Red Hat Lightspeed</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../introduction-to-red-hat-lightspeed/overview-of-lightwell-and-red-hat-ecosystem.html">Overview of Lightwell and Red Hat ecosystem</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../introduction-to-red-hat-lightspeed/the-value-proposition-of-enterprise-open-source-velocity.html">The value proposition of enterprise open source velocity</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../introduction-to-red-hat-lightspeed/strategic-alignment-with-red-hat-product-portfolios.html">Strategic alignment with Red Hat product portfolios</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="accelerating-errata-delivery.html">Accelerating Errata Delivery</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="understanding-the-software-supply-chain-challenges.html">Understanding the software supply chain challenges</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="leveraging-lightwell-to-reduce-patch-deployment-time.html">Leveraging Lightwell to reduce patch deployment time</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="integrating-lightwell-with-red-hat-enterprise-linux-and-openshift.html">Integrating Lightwell with Red Hat Enterprise Linux and OpenShift</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="utilizing-red-hat-satellite-for-automated-infrastructure-updates.html">Utilizing Red Hat Satellite for automated infrastructure updates</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../enterprise-security-and-efficiency/enterprise-security-and-efficiency.html">Enterprise Security and Efficiency</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../enterprise-security-and-efficiency/strengthening-the-open-source-supply-chain.html">Strengthening the open source supply chain</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../enterprise-security-and-efficiency/improving-operational-speed-for-enterprise-customers.html">Improving operational speed for enterprise customers</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../enterprise-security-and-efficiency/sales-and-technical-support-resources-for-red-hat-lightspeed.html">Sales and technical support resources for Red Hat Lightspeed</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../hands-on-lab/hands-on-lab.html">Hands-on Lab</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/configuring-lightspeed-workflows-within-the-infrastructure.html">Configuring Lightspeed workflows within the infrastructure</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/simulating-rapid-patch-deployment-using-lightwell-tools.html">Simulating rapid patch deployment using Lightwell tools</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Red Hat Lightspeed</span>
+    <span class="version">1.0.0</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">Red Hat Lightspeed</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1.0.0</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Red Hat Lightspeed</a></li>
+    <li><a href="accelerating-errata-delivery.html">Accelerating Errata Delivery</a></li>
+    <li><a href="integrating-lightwell-with-red-hat-enterprise-linux-and-openshift.html">Integrating Lightwell with Red Hat Enterprise Linux and OpenShift</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Integrating Lightwell with Red Hat Enterprise Linux and OpenShift</h1>
+<h1 id="_integrating_lightwell_with_red_hat_enterprise_linux_and_openshift" class="sect0"><a class="anchor" href="#_integrating_lightwell_with_red_hat_enterprise_linux_and_openshift"></a>Integrating Lightwell with Red Hat Enterprise Linux and OpenShift</h1>
+<div class="paragraph">
+<p>Integrating Lightwell into your existing Red Hat ecosystem is a strategic move to secure the "application-level" layer—the third-party open source dependencies that sit outside standard Red Hat product support boundaries. While Red Hat Enterprise Linux (RHEL) and OpenShift provide robust security for the operating system and platform layers, Lightwell extends this protection to the application supply chain.</p>
+</div>
+<div class="sect1">
+<h2 id="_understanding_the_integration_architecture"><a class="anchor" href="#_understanding_the_integration_architecture"></a>Understanding the Integration Architecture</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Lightwell does not replace your existing platform security; it complements it by acting as an upstream security clearinghouse for your application dependencies. The integration workflow follows a secure pipeline approach:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Dependency Analysis:</strong> Lightwell interacts with your <code>maven</code>, <code>pip</code>, or <code>node</code> repositories.</p>
+</li>
+<li>
+<p><strong>Hardening:</strong> Through the Trusted Software Supply Chain (utilizing Trusted Profile Analyzer and Trusted Artifact Signer), Lightwell hardens these dependencies.</p>
+</li>
+<li>
+<p><strong>Deployment:</strong> Once hardened, these components are consumed by your application pipelines (Red Hat OpenShift Pipelines) and deployed via GitOps to RHEL or OpenShift clusters.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_integration_workflow"><a class="anchor" href="#_integration_workflow"></a>Integration Workflow</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The following sections outline how Lightwell integrates with your infrastructure components.</p>
+</div>
+<div class="sect2">
+<h3 id="_red_hat_openshift_integration"><a class="anchor" href="#_red_hat_openshift_integration"></a>Red Hat OpenShift Integration</h3>
+<div class="paragraph">
+<p>In an OpenShift environment, Lightwell integrates directly into the CI/CD lifecycle. By utilizing <strong>Red Hat OpenShift Pipelines (Tekton)</strong>, you can configure tasks that pull hardened dependencies from the Lightwell-verified repositories rather than public, unverified registries.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Policy Enforcement:</strong> Use OpenShift’s admission controllers to ensure that only containers pulling verified artifacts from the Lightwell-cleared registry can be deployed.</p>
+</li>
+<li>
+<p><strong>GitOps (ArgoCD):</strong> Integrate Lightwell into your GitOps workflow to ensure that manifest changes triggering deployments are validated against the current Lightwell hardened dependency list.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_red_hat_enterprise_linux_rhel_and_satellite_integration"><a class="anchor" href="#_red_hat_enterprise_linux_rhel_and_satellite_integration"></a>Red Hat Enterprise Linux (RHEL) and Satellite Integration</h3>
+<div class="paragraph">
+<p>For workloads running on RHEL, the integration focuses on the secure delivery of application-level packages.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Red Hat Satellite:</strong> While Satellite manages OS-level patches and RPMs, it acts as the configuration management hub. You can integrate Lightwell-provided artifacts into your custom repositories managed by Satellite, allowing you to treat "hardened" third-party dependencies with the same lifecycle rigor as RHEL kernel or security updates.</p>
+</li>
+<li>
+<p><strong>Automation:</strong> Use <strong>Red Hat Ansible Automation Platform</strong> to orchestrate the synchronization between Lightwell&#8217;s output and your Satellite repositories, ensuring consistency across your production fleet.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_hands_on_lab_configuring_the_lightwell_openshift_pipeline"><a class="anchor" href="#_hands_on_lab_configuring_the_lightwell_openshift_pipeline"></a>Hands-on Lab: Configuring the Lightwell-OpenShift Pipeline</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In this lab, you will modify an existing OpenShift Pipeline to verify dependencies against a Lightwell-hardened registry.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>Access to an OpenShift cluster with Pipelines Operator installed.</p>
+</li>
+<li>
+<p>An active Lightwell membership with a designated artifact registry.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Step-by-Step Activity</div>
+<ol class="arabic">
+<li>
+<p><strong>Configure the Trusted Registry Secret:</strong>
+Create a secret in your OpenShift project that stores the credentials for your Lightwell registry.
+[source,bash]
+----
+oc create secret docker-registry lightwell-registry-creds \
+  --docker-server=&lt;lightwell-registry-url&gt; \
+  --docker-username=&lt;user&gt; \
+  --docker-password=&lt;token&gt;
+----</p>
+</li>
+<li>
+<p><strong>Update the Pipeline Definition:</strong>
+In your <code>Pipeline</code> YAML, define a task that points to the secure Lightwell registry for dependency resolution.
+[source,yaml]
+----</p>
+<div class="ulist">
+<ul>
+<li>
+<p>name: build-with-lightwell
+taskRef:
+  name: s2i-build
+params:</p>
+</li>
+<li>
+<p>name: REPOSITORY_URL
+      value: "https://lightwell-registry.example.com/hardened-libs"
+----</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Simulate Deployment:</strong>
+Trigger the pipeline. Observe the build logs to confirm that the application is pulling dependencies from the hardened repository rather than public Maven Central or PyPI mirrors.</p>
+</li>
+<li>
+<p><strong>Verification:</strong>
+Verify the deployment in your OpenShift cluster using <code>oc get pods</code>. Once running, check the container image origin to ensure it matches the expected hardened artifact source.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_troubleshooting_tips"><a class="anchor" href="#_troubleshooting_tips"></a>Troubleshooting Tips</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Registry Connection:</strong> If the build fails, verify the <code>lightwell-registry-creds</code> secret is correctly linked to the <code>pipeline</code> service account in your namespace.</p>
+</li>
+<li>
+<p><strong>Version Mismatch:</strong> If an application fails to build, check if the specific version of the dependency has been processed by the Lightwell Trusted Profile Analyzer; unanalyzed versions may be blocked by your security policy.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="leveraging-lightwell-to-reduce-patch-deployment-time.html">Leveraging Lightwell to reduce patch deployment time</a></span>
+  <span class="next"><a href="utilizing-red-hat-satellite-for-automated-infrastructure-updates.html">Utilizing Red Hat Satellite for automated infrastructure updates</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+  </body>
+</html>

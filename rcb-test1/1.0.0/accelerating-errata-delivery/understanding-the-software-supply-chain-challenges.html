@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Understanding the software supply chain challenges :: Red Hat Lightspeed</title>
+    <link rel="prev" href="accelerating-errata-delivery.html">
+    <link rel="next" href="leveraging-lightwell-to-reduce-patch-deployment-time.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">Red Hat Lightspeed</a>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/REPLACEREPONAME/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rcb-test1" data-version="1.0.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Red Hat Lightspeed</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../introduction-to-red-hat-lightspeed/introduction-to-red-hat-lightspeed.html">Introduction to Red Hat Lightspeed</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../introduction-to-red-hat-lightspeed/overview-of-lightwell-and-red-hat-ecosystem.html">Overview of Lightwell and Red Hat ecosystem</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../introduction-to-red-hat-lightspeed/the-value-proposition-of-enterprise-open-source-velocity.html">The value proposition of enterprise open source velocity</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../introduction-to-red-hat-lightspeed/strategic-alignment-with-red-hat-product-portfolios.html">Strategic alignment with Red Hat product portfolios</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="accelerating-errata-delivery.html">Accelerating Errata Delivery</a>
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="understanding-the-software-supply-chain-challenges.html">Understanding the software supply chain challenges</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="leveraging-lightwell-to-reduce-patch-deployment-time.html">Leveraging Lightwell to reduce patch deployment time</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="integrating-lightwell-with-red-hat-enterprise-linux-and-openshift.html">Integrating Lightwell with Red Hat Enterprise Linux and OpenShift</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="utilizing-red-hat-satellite-for-automated-infrastructure-updates.html">Utilizing Red Hat Satellite for automated infrastructure updates</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../enterprise-security-and-efficiency/enterprise-security-and-efficiency.html">Enterprise Security and Efficiency</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../enterprise-security-and-efficiency/strengthening-the-open-source-supply-chain.html">Strengthening the open source supply chain</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../enterprise-security-and-efficiency/improving-operational-speed-for-enterprise-customers.html">Improving operational speed for enterprise customers</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../enterprise-security-and-efficiency/sales-and-technical-support-resources-for-red-hat-lightspeed.html">Sales and technical support resources for Red Hat Lightspeed</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../hands-on-lab/hands-on-lab.html">Hands-on Lab</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/configuring-lightspeed-workflows-within-the-infrastructure.html">Configuring Lightspeed workflows within the infrastructure</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/simulating-rapid-patch-deployment-using-lightwell-tools.html">Simulating rapid patch deployment using Lightwell tools</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Red Hat Lightspeed</span>
+    <span class="version">1.0.0</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">Red Hat Lightspeed</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1.0.0</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Red Hat Lightspeed</a></li>
+    <li><a href="accelerating-errata-delivery.html">Accelerating Errata Delivery</a></li>
+    <li><a href="understanding-the-software-supply-chain-challenges.html">Understanding the software supply chain challenges</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Understanding the software supply chain challenges</h1>
+<h1 id="_understanding_software_supply_chain_challenges" class="sect0"><a class="anchor" href="#_understanding_software_supply_chain_challenges"></a>Understanding Software Supply Chain Challenges</h1>
+<div class="paragraph">
+<p>In the modern enterprise, the software supply chain is not merely a pipeline; it is a complex, multi-layered dependency graph. As organizations strive for greater velocity, the reliance on external components has grown, creating both opportunities for innovation and significant operational risks.</p>
+</div>
+<div class="sect1">
+<h2 id="_the_three_tiered_stack_architecture"><a class="anchor" href="#_the_three_tiered_stack_architecture"></a>The Three-Tiered Stack Architecture</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To understand the challenges of the software supply chain, we must first deconstruct the typical enterprise application stack into its three primary layers:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>The Application Layer (Top Tier):</strong> This represents the custom logic or third-party business application written by the organization. Whether developed in-house or acquired from a vendor, this layer defines the business value.</p>
+</li>
+<li>
+<p><strong>The Dependency Layer (The "Dark Blue" Middle):</strong> This is the most critical area of concern. Modern applications are rarely built from scratch; by most industry measures, <strong>60% to 70% of an enterprise stack</strong> consists of open-source libraries and frameworks pulled from the internet or third-party repositories. These components are usually based on language runtimes like Java, Python, or Node.js.</p>
+</li>
+<li>
+<p><strong>The Infrastructure Layer (The Red Hat Base):</strong> This provides the foundation, including the operating system (e.g., Red Hat Enterprise Linux) and container orchestration platforms (e.g., Red Hat OpenShift).</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_key_challenges_in_the_supply_chain"><a class="anchor" href="#_key_challenges_in_the_supply_chain"></a>Key Challenges in the Supply Chain</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Managing this stack creates significant friction, particularly regarding security, compliance, and update velocity.</p>
+</div>
+<div class="sect2">
+<h3 id="_1_the_hidden_dependency_problem"><a class="anchor" href="#_1_the_hidden_dependency_problem"></a>1. The "Hidden" Dependency Problem</h3>
+<div class="paragraph">
+<p>Because the majority of the application stack (60–70%) is comprised of external open-source components, organizations often lack deep visibility into what they are actually running. If a vulnerability is discovered in an obscure library deep within the dependency chain, identifying which production applications are affected—and to what extent—becomes a monumental task.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_2_fragmentation_of_trust"><a class="anchor" href="#_2_fragmentation_of_trust"></a>2. Fragmentation of Trust</h3>
+<div class="paragraph">
+<p>Enterprises often pull these components from various public repositories without a unified verification mechanism. This "fragmented trust" model exposes the organization to:
+* <strong>Supply Chain Attacks:</strong> Malicious code injection in upstream dependencies.
+* <strong>Licensing Compliance Risks:</strong> Unknown or incompatible open-source licenses hidden within transitive dependencies.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_3_deployment_at_scale"><a class="anchor" href="#_3_deployment_at_scale"></a>3. Deployment at Scale</h3>
+<div class="paragraph">
+<p>As noted in our operational requirements, a major hurdle is coordinating rollouts across heterogeneous environments. Customers must manage the transition of updates through:
+* <strong>Release Gates:</strong> Approving, documenting, and promoting updates through development, test, staging, and production environments.
+* <strong>Diverse Infrastructure:</strong> Managing updates across a mix of bare metal, virtual machines (VMs), containers, and Kubernetes clusters.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_4_the_velocity_gap"><a class="anchor" href="#_4_the_velocity_gap"></a>4. The Velocity Gap</h3>
+<div class="paragraph">
+<p>The manual effort required to track, patch, and re-deploy these layers creates a "velocity gap." While Red Hat provides secure, tested enterprise-grade foundations, the disconnect often happens at the application and dependency layers, where teams struggle to keep pace with the speed of security errata and infrastructure updates.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_bridging_the_gap"><a class="anchor" href="#_bridging_the_gap"></a>Bridging the Gap</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Red Hat Lightspeed aims to mitigate these challenges by streamlining how enterprises interact with their software supply chain. By integrating intelligent automation, we move away from manual, error-prone patch management toward a model of <strong>enterprise open-source velocity</strong>, ensuring that the middle layer (dependencies) and the bottom layer (infrastructure) are synchronized, secure, and ready for deployment at scale.</p>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="accelerating-errata-delivery.html">Accelerating Errata Delivery</a></span>
+  <span class="next"><a href="leveraging-lightwell-to-reduce-patch-deployment-time.html">Leveraging Lightwell to reduce patch deployment time</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+  </body>
+</html>
