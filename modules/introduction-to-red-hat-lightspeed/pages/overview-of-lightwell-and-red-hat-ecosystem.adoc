@@ -1,0 +1,45 @@
+#  Overview of Lightwell and Red Hat ecosystem
+
+= Overview of Red Hat Lightspeed and the Lightwell Ecosystem
+
+== Understanding Lightwell in the Red Hat Ecosystem
+
+In the modern enterprise landscape, the velocity of software delivery is often throttled by the complexity of managing open source application dependencies. While Red Hat provides a robust, enterprise-grade foundation through products like Red Hat Enterprise Linux (RHEL) and OpenShift, there has historically existed a "gap" regarding the thousands of third-party open source libraries (Maven, PyPI, NPM) that applications rely on.
+
+Lightwell is designed to bridge this gap. It is not a replacement for existing Red Hat products; rather, it is a strategic complement that extends Red Hat's security and lifecycle management principles into the layer of application-level open source dependencies.
+
+=== The Value Proposition: Enterprise Open Source Velocity
+
+The primary challenge for enterprises today is the "patch treadmill"—the constant need to update dependencies to address security vulnerabilities while maintaining application compatibility. 
+
+Lightwell provides the following value:
+
+*   **Bridging the Support Gap:** It addresses eligible application dependencies that fall outside the traditional support boundaries of RHEL or OpenShift subscriptions.
+*   **Hardening the Supply Chain:** By integrating with tools like Red Hat Trusted Artifact Signer and Red Hat Trusted Profile Analyzer, Lightwell ensures that the dependencies consumed by the enterprise are verified, signed, and analyzed for risk.
+*   **Operational Efficiency:** It enables organizations to remediate vulnerable dependencies that would otherwise be "stuck" due to complex upgrade paths, release cycles, or production risks.
+
+=== Strategic Alignment with the Red Hat Portfolio
+
+It is critical to understand that Lightwell operates in harmony with the existing Red Hat ecosystem. It does not replace the commercial support, lifecycle management, or security patching provided by current subscriptions. Instead, it creates a cohesive, secure, and rapid pipeline from source code to production.
+
+.Integration Overview
+[cols="1,3"]
+|===
+| Component | Role in the Ecosystem
+
+| *Red Hat OpenShift* | Provides the secure container orchestration and execution environment for the application code.
+| *Red Hat Ansible Automation Platform* | Orchestrates the deployment workflows and infrastructure configuration.
+| *Red Hat Satellite* | Manages infrastructure updates and ensures consistent, compliant state across the environment.
+| *Lightwell* | Provides the secure pipeline for hardened application-level dependencies, feeding verified artifacts into the CI/CD process.
+|===
+
+=== How Lightwell Complements, Not Competes
+
+Lightwell should be positioned as an additive capability. Where RHEL, OpenShift, and Ansible provide support for the underlying infrastructure and platform, Lightwell focuses on the application-level dependencies. 
+
+If a customer is struggling with vulnerable third-party code that cannot be easily updated through standard means, Lightwell provides the mechanism to:
+1.  **Analyze:** Identify risk within deep dependency trees using Red Hat Trusted Profile Analyzer.
+2.  **Harden:** Transform raw open source dependencies into trusted, signed artifacts.
+3.  **Deploy:** Inject these hardened artifacts into the application pipeline, ensuring that the "Production Application" running on OpenShift remains secure without sacrificing velocity.
+
+By focusing on this specific layer, Lightwell empowers enterprises to maintain high operational speed without compromising the rigorous security standards expected of Red Hat-supported environments.

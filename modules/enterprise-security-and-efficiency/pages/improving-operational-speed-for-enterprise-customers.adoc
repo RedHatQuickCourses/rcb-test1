@@ -1,0 +1,70 @@
+#  Improving operational speed for enterprise customers
+
+= Improving Operational Speed for Enterprise Customers
+
+In the modern enterprise landscape, the mandate to "fix it immediately" is no longer just a technical preference; it is a business survival imperative. When security vulnerabilities emerge, risk governance boards demand an immediate response, often irrespective of the operational cost. Red Hat Lightspeed is designed to bridge this gap, enabling organizations to achieve enterprise open source velocity without compromising on stability or security.
+
+== The Velocity Challenge
+Enterprises currently operate on a stack where 60% to 70% of the architecture consists of open source components. Managing this "middle layer" of third-party libraries alongside custom application code and the foundational Red Hat infrastructure (RHEL/OpenShift) creates significant friction. Operational speed is hampered by manual intervention in the software supply chain, particularly during the transition from development to production.
+
+To improve operational speed, enterprises must address two primary bottlenecks:
+1. **Release Gates:** Streamlining how updates are approved, documented, and promoted through dev, test, staging, and production environments.
+2. **Deployment at Scale:** Automating the coordination of rollouts across heterogeneous environments, including bare metal, virtual machines, containers, and multi-cluster Kubernetes environments.
+
+== Strategies for Efficiency
+Red Hat Lightspeed accelerates operational workflows by unifying the consumption of Red Hat's expertise and automation tooling.
+
+*   **Standardized Automation:** By leveraging Red Hat Satellite and OpenShift-native CI/CD pipelines, teams can move away from manual "patch-by-hand" methodologies to declarative, automated infrastructure updates.
+*   **Integrated Intelligence:** Utilizing Lightwell tools to identify and address vulnerabilities within the software supply chain allows teams to spend less time researching dependencies and more time deploying patches.
+*   **Unified Governance:** Integrating security compliance directly into the promotion pipeline ensures that "fixing it immediately" does not bypass the audit requirements dictated by risk governance boards.
+
+== Hands-on Lab: Configuring Rapid Deployment Workflows
+
+This lab introduces the workflow configuration required to accelerate patch deployment within your environment.
+
+=== Prerequisites
+*   Access to a Red Hat Satellite instance.
+*   An OpenShift cluster with `Red Hat Lightspeed` operator installed.
+*   A test application workload running on RHEL.
+
+=== Step 1: Define the Promotion Gate
+Configure an automated gate that validates your infrastructure against a security baseline before promotion.
+
+[source,bash]
+----
+# Define the security policy gate in your CI/CD pipeline
+oc apply -f - <<EOF
+apiVersion: redhat.com/v1alpha1
+kind: SecurityPromotionGate
+metadata:
+  name: rapid-patch-gate
+spec:
+  environment: staging
+  vulnerabilityThreshold: Critical
+  autoApprove: true
+EOF
+----
+
+=== Step 2: Configure Automated Infrastructure Updates
+Use Red Hat Satellite to trigger a synchronized update across your node fleet.
+
+1.  Navigate to your Satellite dashboard.
+2.  Create a **Content View** that includes the latest errata.
+3.  Configure a **Remote Execution Job** triggered by the Lightwell CLI:
++
+[source,bash]
+----
+# Triggering an update via Lightwell tool
+lightwell patch-deploy --target-fleet production --errata-id RHSA-2023:XXXX
+----
+
+=== Step 3: Verify Deployment at Scale
+Monitor the rollout across your bare metal and containerized nodes.
+
+*   Use `oc get nodes` to track the update status.
+*   Verify that the `SecurityPromotionGate` has successfully documented the change in your internal audit log, fulfilling the governance requirement for transparency.
+
+[TIP]
+====
+For further assistance and best practices, consult the official **Red Hat Lightspeed Documentation** available in the Sales Hub. This ensures you are utilizing the most current support resources and enterprise patterns for your specific environment.
+====

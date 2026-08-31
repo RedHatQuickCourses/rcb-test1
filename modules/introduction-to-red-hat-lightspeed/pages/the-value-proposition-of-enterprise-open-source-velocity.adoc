@@ -1,0 +1,35 @@
+#  The value proposition of enterprise open source velocity
+
+= The Value Proposition of Enterprise Open Source Velocity
+
+Modern enterprise application stacks are rarely monolithic creations. As organizations strive for digital transformation, they increasingly rely on a layered architecture: the custom application code at the top, a vast ecosystem of open source libraries in the middle (often accounting for 60-70% of the stack), and the foundational infrastructure (RHEL/OpenShift) at the base.
+
+While this reliance on open source accelerates feature delivery, it creates a "velocity gap" when security vulnerabilities or critical bugs emerge. Red Hat Lightspeed, powered by the Lightwell initiative, is designed to close this gap.
+
+== The Velocity Gap: Engineering Ownership vs. Operational Speed
+
+Many enterprises currently face a binary choice when an open source dependency requires patching:
+
+1.  **Manual Remediation:** The organization attempts to fork the code, patch it, and maintain it themselves.
+2.  **Wait for Upstream:** The organization waits for the community or a vendor to push a standard update, often risking exposure during the interim.
+
+Both approaches are costly. Manual remediation creates "long-term engineering ownership" debt. This includes the hidden costs of auditability, certification maintenance, and ongoing support. When an organization spends its top-tier engineering talent maintaining legacy open source forks, they lose the ability to focus on high-value, revenue-generating application development.
+
+== Red Hat Lightspeed: Redefining Enterprise Velocity
+
+Red Hat Lightspeed, through Lightwell, changes the value proposition by focusing on **remediation velocity**. Instead of positioning the technology as a mere vulnerability scanner, it is positioned as a **managed remediation engine**.
+
+=== Strategic Advantages
+
+*   **Reduction of Long-Term Maintenance Debt:** By offloading the remediation of eligible third-party open source dependencies to Red Hat’s proven processes, customers avoid the pitfalls of maintaining custom-forked code.
+*   **Risk Mitigation:** Standard upstream upgrades often create breaking changes in compatibility or production environments. Lightwell focuses on the remediation of those dependencies where normal upgrades might introduce audit or release risks, providing a safer path to security compliance.
+*   **Operational Continuity:** Enterprise velocity is not just about how fast you can write code; it is about how fast you can *securely* deploy and maintain it. Lightspeed ensures that the "dark blue box" of open source libraries remains as stable and supported as the Red Hat infrastructure beneath it.
+
+== Strategic Alignment with the Red Hat Portfolio
+
+Enterprise open source velocity is achieved when the security of the application layer is seamlessly integrated with the infrastructure layer. 
+
+*   **Infrastructure Reliability:** By leveraging the existing trust and lifecycle management provided by Red Hat Enterprise Linux and OpenShift, customers can apply remediations with the confidence that the underlying platform remains certified and supported.
+*   **Unified Remediation:** Lightspeed bridges the gap between infrastructure patching (managed via Red Hat Satellite) and application dependency remediation. This creates a holistic view of the software supply chain, ensuring that security posture is improved across the entire vertical stack rather than in silos.
+
+In summary, the value proposition of Red Hat Lightspeed is the ability to maintain the high velocity of open source innovation while eliminating the "tax" of ownership, audit, and risk that typically accompanies self-managed dependency remediation.

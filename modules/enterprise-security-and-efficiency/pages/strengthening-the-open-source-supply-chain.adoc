@@ -1,0 +1,36 @@
+#  Strengthening the open source supply chain
+
+= Strengthening the Open Source Supply Chain
+
+In the modern enterprise, the software stack is rarely composed entirely of proprietary, in-house code. Research consistently shows that 60% to 70% of a typical enterprise application stack consists of open source components. While these libraries accelerate development, they also introduce significant complexity regarding maintenance, security, and supply chain integrity.
+
+== The Challenge of Open Source Dependencies
+
+Managing an application stack involves three distinct layers:
+1. **The Application Layer:** Custom code developed by the organization or sourced from a specific vendor.
+2. **The Dependency Layer:** The vast ecosystem of third-party open source libraries (e.g., Java frameworks, Python packages, Node.js modules) that power the application.
+3. **The Infrastructure Layer:** The foundational operating system (e.g., Red Hat Enterprise Linux) and container platforms (e.g., OpenShift) that host the stack.
+
+The "build-vs-buy" dilemma often arises here. Organizations may attempt to fork or manually patch these open source dependencies to address security vulnerabilities. However, this creates "long-term engineering debt," where the burden of auditability, maintenance, and certification falls entirely on the customer, often leading to production risk and compatibility issues.
+
+== The Red Hat Lightspeed Approach
+
+Red Hat Lightspeed (leveraging Lightwell capabilities) is designed to shift the burden of remediation from the customer to a trusted enterprise partner. Instead of forcing teams to manage the lifecycle of thousands of upstream libraries, Lightspeed provides an integrated path for remediation.
+
+=== Key Pillars of Supply Chain Integrity
+
+*   **Engineering Depth:** Rather than just identifying vulnerabilities (as many SCA tools do), Red Hat applies deep engineering expertise to ensure that patches are compatible with enterprise environments.
+*   **Proactive Remediation:** By integrating with the broader Red Hat portfolio—specifically RHEL and OpenShift—Lightspeed allows organizations to address vulnerabilities before they manifest as production outages or compliance failures.
+*   **Reducing "Maintenance Debt":** By relying on Red Hat’s enterprise-hardened sources rather than unvetted public repositories, organizations can maintain a consistent, supported, and secure software supply chain.
+*   **Operational Speed:** The integration ensures that when a security update is required, the deployment path is streamlined, reducing the time from vulnerability discovery to remediation.
+
+== Strategic Advantage
+
+Strengthening the supply chain is not about avoiding open source; it is about adopting open source with enterprise-grade safeguards. 
+
+[NOTE]
+====
+When positioning this solution, avoid broad claims about competitors. Focus on the core value proposition: Red Hat and IBM provide the **remediation value** that allows customers to address third-party dependencies when standard upstream upgrades create certification, audit, or compatibility friction.
+====
+
+By utilizing the Red Hat ecosystem, organizations transition from a reactive posture—where they are constantly "firefighting" upstream issues—to a proactive posture where security and efficiency are baked into the infrastructure layer.

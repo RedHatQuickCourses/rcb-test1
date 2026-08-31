@@ -1,0 +1,5 @@
+* xref:accelerating-errata-delivery.adoc[]
+** xref:understanding-the-software-supply-chain-challenges.adoc[]
+** xref:leveraging-lightwell-to-reduce-patch-deployment-time.adoc[]
+** xref:integrating-lightwell-with-red-hat-enterprise-linux-and-openshift.adoc[]
+** xref:utilizing-red-hat-satellite-for-automated-infrastructure-updates.adoc[]

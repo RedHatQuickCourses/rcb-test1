@@ -1,0 +1,44 @@
+#  Sales and technical support resources for Red Hat Lightspeed
+
+= Sales and Technical Support Resources for Red Hat Lightspeed
+
+To successfully position and deploy Red Hat Lightspeed (powered by Lightwell), Red Hat provides a robust ecosystem of internal support, service offerings, and educational resources. Understanding these channels ensures that you can effectively align customer business objectives with the appropriate technical solutions.
+
+== Internal Support Channels
+
+When you encounter questions regarding service offerings, program guidance, SKUs, or delivery models, utilize the following specialized support channels:
+
+*   **Territory Services Manager (TSM):** Your primary point of contact for strategic engagement. Contact your TSM for guidance on service positioning, pricing, and matching specific Lightwell solutions to a customer’s unique business and technical requirements.
+*   **Services-Lightwell Team:** For field inquiries, technical enablement, or program-specific questions, email mailto:services-lightwell@redhat.com[services-lightwell@redhat.com].
+*   **Slack Support:** Engage in real-time with the Lightwell Services team via the `#forum-services-lightwell` Slack channel. This channel is actively monitored to provide rapid support for field teams.
+
+== Red Hat Services Portfolio for Lightwell
+
+The Lightwell Program Redemption Solution Pool offers a curated portfolio designed to accelerate platform security and software supply chain velocity. Key service solutions include:
+
+*   **Foundation & Assessment:** Secured Platform & Pipeline Velocity Assessment, Application Platform Foundations.
+*   **Security & Compliance:** Secure Platform Starter Pack, OpenShift Platform Hardening, Secured Standard Operating Environment.
+*   **Engineering Velocity:** Automated Release Engineering Starter Pack, Trusted Software Supply Chain Implementation.
+*   **Dedicated Support:** 
+    *   **Lightwell Security Technical Account Manager (LW-Lightwell Security TAM):** Included by default with the Lightwell Clearinghouse membership; available in both Shared and Dedicated deployment models.
+    *   **Dedicated Engineer:** Focused resources to support specialized implementation needs.
+    *   **Red Hat Services Accelerator for Lightwell:** Available in multiple purchasing options to match customer investment levels.
+
+== Foundational Knowledge and Sales Assets
+
+To deepen your expertise, leverage the following resources available to the Red Hat ecosystem:
+
+[cols="1,2", options="header"]
+|===
+| Resource Category | Asset/Location
+| **General Info** | https://www.redhat.com[redhat.com], The Source, and SalesHub.
+| **Strategic Vision** | 'The New Currency of Enterprise Velocity' by Andrew Brown (SVP/CRO).
+| **Ecosystem & Partners** | 'Strengthening the open source supply chain with Red Hat partners' by Kevin Kennedy (VP of Global Partner Ecosystem).
+| **Technical Overview** | Lightwell introduction video by Mike McGrath (VP, Software Engineering).
+| **Stay Informed** | Subscribe to the official Lightwell newsletter for updates on GA releases, press, and enablement materials.
+|===
+
+[NOTE]
+====
+Always verify you are using the most current SKUs and pricing documentation by checking the latest SalesHub updates, as the Lightwell services portfolio is subject to evolution based on customer demand and product enhancements.
+====

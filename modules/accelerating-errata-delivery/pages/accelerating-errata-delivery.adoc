@@ -1,0 +1,12 @@
+#  Accelerating Errata Delivery
+
+= Accelerating Errata Delivery
+
+Red Hat Lightspeed, powered by Lightwell, addresses the widening gap between exponential vulnerability discovery and linear remediation capacity. It accelerates the software supply chain by automating the patching process and managing the massive backlog of package versions.
+
+Key components of accelerating errata delivery include:
+
+* **Bridging the Remediation Gap:** Transitioning from manual vulnerability management to rapid, automated exposure management to handle the 520% growth in CVEs since 2016.
+* **Scalable Remediation:** Utilizing Lightwell to support the delivery of up to one million remedied package versions, ensuring infrastructure remains current without overwhelming human maintainers.
+* **Integrated Infrastructure Updates:** Seamlessly integrating with Red Hat Enterprise Linux (RHEL), OpenShift, and Red Hat Satellite to streamline the deployment of security patches.
+* **Human-Centric Automation:** Combining automated workflows with human-guided policies to ensure high-quality upstream interactions and consistent care for software security fixes.

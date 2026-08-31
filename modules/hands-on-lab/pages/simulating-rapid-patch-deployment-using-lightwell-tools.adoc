@@ -1,0 +1,76 @@
+#  Simulating rapid patch deployment using Lightwell tools
+
+= Hands-on Lab: Simulating Rapid Patch Deployment with Lightwell
+
+In this lab, you will simulate an enterprise patching scenario. We will move beyond traditional vulnerability scanning and demonstrate how Lightwell accelerates the remediation lifecycle by bypassing the bottlenecks of waiting for upstream fixes or manual backporting.
+
+== Prerequisites
+* Access to a Red Hat Enterprise Linux (RHEL) environment with Red Hat Satellite.
+* An active Lightwell service subscription.
+* Basic knowledge of CLI-based package management.
+
+== Lab Scenario: The "Zero-Day" Response
+Your organization has been alerted to a critical vulnerability in a core open-source library used across your production OpenShift clusters. Traditional upstream vendors have not yet released a patch, and the CVSS score is still pending assessment. Without Lightwell, your team would be forced to manually develop, test, and maintain a private patch.
+
+== Step-by-Step Activity
+
+=== Step 1: Initialize the Remediation Workflow
+First, we trigger the Lightwell ingestion process to identify the dependency impact within your infrastructure.
+
+1. Log into your Satellite console and navigate to the **Lightwell Integration** module.
+2. Execute the discovery scan to map the vulnerable component:
++
+[source,bash]
+----
+lightwellctl discover --package <vulnerable-library-name> --scope production
+----
+3. Observe how Lightwell parses your SBOM (Software Bill of Materials) to identify all transitive dependencies affected by the vulnerability.
+
+=== Step 2: Automated Validation and Patch Generation
+Instead of waiting for an external score, we leverage Lightwell’s automated validation pipeline.
+
+1. Submit a remediation request for the vulnerable library:
++
+[source,bash]
+----
+lightwellctl remediate --pkg <vulnerable-library-name> --strategy rapid-deploy
+----
+2. Monitor the progress of the automated pen-testing. Lightwell is currently:
+    * Reproducing the exploit against your environment’s configuration.
+    * Generating a validated fix.
+    * Performing regression testing to ensure the patch does not break existing application functionality.
+
+=== Step 3: Deployment via Red Hat Satellite
+Once Lightwell validates the fix, it pushes a signed package to your Satellite repository.
+
+1. In the Satellite web UI, navigate to **Content > Content Views**.
+2. Locate the "Lightwell-Remediated-Packages" repository.
+3. Promote the new, patched version to your `Production` Lifecycle Environment.
+4. Trigger a remote execution job to update the affected nodes:
++
+[source,bash]
+----
+satellite-installer --scenario foreman-proxy-content --target-hosts <cluster-nodes>
+----
+
+=== Step 4: Verification
+Verify that the vulnerability signature is no longer detected in your environment.
+
+1. Run the verification audit:
++
+[source,bash]
+----
+lightwellctl verify --package <vulnerable-library-name>
+----
+2. Confirm the system reports `Status: Patched` and `Verified: True`.
+
+== Troubleshooting Guide
+
+* **Patch Conflicts:** If the patch deployment fails due to version pinning in your application, check the `lightwell.log` file for dependency conflict errors. Lightwell may require an explicit override flag if your custom build environment has strict version constraints.
+* **Network Connectivity:** Ensure your Satellite server has outbound access to the Lightwell clearinghouse endpoints. If the `lightwellctl` command hangs, verify your proxy settings in `/etc/lightwell/config.yaml`.
+* **Deployment Lag:** If the patch does not appear in Satellite immediately, ensure your content view synchronization interval is set to "Immediate" for high-priority security patches.
+
+[NOTE]
+====
+Lightwell does not replace your internal security policy; it enables you to meet your existing SLAs (e.g., patching critical flaws within 48 hours) by removing the manual engineering burden of creating and testing custom patches.
+====

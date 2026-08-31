@@ -1,0 +1,71 @@
+#  Integrating Lightwell with Red Hat Enterprise Linux and OpenShift
+
+= Integrating Lightwell with Red Hat Enterprise Linux and OpenShift
+
+Integrating Lightwell into your existing Red Hat ecosystem is a strategic move to secure the "application-level" layer—the third-party open source dependencies that sit outside standard Red Hat product support boundaries. While Red Hat Enterprise Linux (RHEL) and OpenShift provide robust security for the operating system and platform layers, Lightwell extends this protection to the application supply chain.
+
+== Understanding the Integration Architecture
+
+Lightwell does not replace your existing platform security; it complements it by acting as an upstream security clearinghouse for your application dependencies. The integration workflow follows a secure pipeline approach:
+
+1.  **Dependency Analysis:** Lightwell interacts with your `maven`, `pip`, or `node` repositories.
+2.  **Hardening:** Through the Trusted Software Supply Chain (utilizing Trusted Profile Analyzer and Trusted Artifact Signer), Lightwell hardens these dependencies.
+3.  **Deployment:** Once hardened, these components are consumed by your application pipelines (Red Hat OpenShift Pipelines) and deployed via GitOps to RHEL or OpenShift clusters.
+
+== Integration Workflow
+
+The following sections outline how Lightwell integrates with your infrastructure components.
+
+=== Red Hat OpenShift Integration
+In an OpenShift environment, Lightwell integrates directly into the CI/CD lifecycle. By utilizing **Red Hat OpenShift Pipelines (Tekton)**, you can configure tasks that pull hardened dependencies from the Lightwell-verified repositories rather than public, unverified registries.
+
+*   **Policy Enforcement:** Use OpenShift’s admission controllers to ensure that only containers pulling verified artifacts from the Lightwell-cleared registry can be deployed.
+*   **GitOps (ArgoCD):** Integrate Lightwell into your GitOps workflow to ensure that manifest changes triggering deployments are validated against the current Lightwell hardened dependency list.
+
+=== Red Hat Enterprise Linux (RHEL) and Satellite Integration
+For workloads running on RHEL, the integration focuses on the secure delivery of application-level packages.
+
+*   **Red Hat Satellite:** While Satellite manages OS-level patches and RPMs, it acts as the configuration management hub. You can integrate Lightwell-provided artifacts into your custom repositories managed by Satellite, allowing you to treat "hardened" third-party dependencies with the same lifecycle rigor as RHEL kernel or security updates.
+*   **Automation:** Use **Red Hat Ansible Automation Platform** to orchestrate the synchronization between Lightwell's output and your Satellite repositories, ensuring consistency across your production fleet.
+
+== Hands-on Lab: Configuring the Lightwell-OpenShift Pipeline
+
+In this lab, you will modify an existing OpenShift Pipeline to verify dependencies against a Lightwell-hardened registry.
+
+.Prerequisites
+*   Access to an OpenShift cluster with Pipelines Operator installed.
+*   An active Lightwell membership with a designated artifact registry.
+
+.Step-by-Step Activity
+
+1.  **Configure the Trusted Registry Secret:**
+    Create a secret in your OpenShift project that stores the credentials for your Lightwell registry.
+    [source,bash]
+    ----
+    oc create secret docker-registry lightwell-registry-creds \
+      --docker-server=<lightwell-registry-url> \
+      --docker-username=<user> \
+      --docker-password=<token>
+    ----
+
+2.  **Update the Pipeline Definition:**
+    In your `Pipeline` YAML, define a task that points to the secure Lightwell registry for dependency resolution.
+    [source,yaml]
+    ----
+    - name: build-with-lightwell
+      taskRef:
+        name: s2i-build
+      params:
+        - name: REPOSITORY_URL
+          value: "https://lightwell-registry.example.com/hardened-libs"
+    ----
+
+3.  **Simulate Deployment:**
+    Trigger the pipeline. Observe the build logs to confirm that the application is pulling dependencies from the hardened repository rather than public Maven Central or PyPI mirrors.
+
+4.  **Verification:**
+    Verify the deployment in your OpenShift cluster using `oc get pods`. Once running, check the container image origin to ensure it matches the expected hardened artifact source.
+
+== Troubleshooting Tips
+*   **Registry Connection:** If the build fails, verify the `lightwell-registry-creds` secret is correctly linked to the `pipeline` service account in your namespace.
+*   **Version Mismatch:** If an application fails to build, check if the specific version of the dependency has been processed by the Lightwell Trusted Profile Analyzer; unanalyzed versions may be blocked by your security policy.

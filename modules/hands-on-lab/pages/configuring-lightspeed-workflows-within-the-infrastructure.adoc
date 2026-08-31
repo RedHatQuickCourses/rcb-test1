@@ -1,0 +1,78 @@
+#  Configuring Lightspeed workflows within the infrastructure
+
+= Configuring Lightspeed Workflows within the Infrastructure
+
+[abstract]
+This section provides a technical guide to integrating Lightwell-sourced artifacts into your existing Red Hat ecosystem. By configuring your infrastructure to consume validated content from the Lightwell Network, you establish a foundation for accelerated errata delivery and improved software supply chain integrity.
+
+== Prerequisites
+
+Before initiating workflow configuration, ensure your environment meets the following requirements:
+
+* **Connectivity:** Outbound access to Red Hat’s authenticated repositories.
+* **Red Hat Satellite:** Version 6.14 or later is recommended for seamless integration with secure, signed content streams.
+* **Subscription Management:** Proper entitlement to the Red Hat Lightspeed/Lightwell ecosystem.
+
+== Integrating Lightwell with Red Hat Satellite
+
+To automate the ingestion of validated content, you must configure your Satellite instance to recognize Lightwell as an external repository source.
+
+=== Step 1: Establish Secure Connectivity
+Create a connection to the Lightwell Network by defining a new Custom Repository within your Satellite Organization.
+
+[source,bash]
+----
+# Define the Lightwell repository parameters
+hammer repository create \
+  --name "Lightwell_Validated_Content" \
+  --organization "My_Org" \
+  --product "Red Hat Lightspeed" \
+  --content-type "yum" \
+  --url "https://cdn.redhat.com/content/lightwell/repo" \
+  --verify-ssl true
+----
+
+=== Step 2: Implement Signature Verification
+The Lightwell Network provides signed artifacts to ensure provenance. Ensure your infrastructure is configured to reject unsigned packages.
+
+1. Navigate to **Content > Content Credentials**.
+2. Upload the GPG key associated with the Lightwell Network.
+3. Apply this credential to the "Lightwell_Validated_Content" repository to enforce verification during the synchronization process.
+
+== Configuring Automated Patch Workflows
+
+Once the repository is established, you can automate the flow of errata from Lightwell to your RHEL and OpenShift targets.
+
+. **Content Views:** Create a Content View in Satellite that includes the "Lightwell_Validated_Content" repository. This allows you to snapshot versions of your software supply chain for testing.
+. **Lifecycle Environments:** Promote your Content View from `Library` to `Development`, `QA`, and `Production` environments after validating that the packages meet your security baselines.
+. **Host Collections:** Assign target RHEL or OpenShift nodes to the Lifecycle Environment to trigger automated update cycles.
+
+== Hands-on Lab: Simulating Rapid Patch Deployment
+
+In this lab, you will trigger an automated update flow using a simulated vulnerability patch provided via Lightwell.
+
+[NOTE]
+====
+Ensure you are operating in a non-production test environment before executing patch updates.
+====
+
+**Objectives:**
+* Sync a Lightwell patch package.
+* Deploy the update to a target RHEL node.
+* Verify the provenance and integrity of the installed package.
+
+**Steps:**
+
+1. **Sync Content:** Manually trigger a synchronization of the Lightwell repository to pull down the latest validated artifacts.
+   `hammer repository synchronize --name "Lightwell_Validated_Content" --organization "My_Org"`
+2. **Apply Update:** From the Satellite dashboard, select your test host and trigger an errata update:
+   `hammer host errata apply --host "rhel-test-node" --errata-ids "RHSA-2024:XXXX"`
+3. **Verify Provenance:** Use the following command on the target host to confirm the package was signed by the Lightwell source:
+   `rpm -qip /var/cache/yum/lightwell-repo/packages/example-patch.rpm`
+4. **Validation:** Review the output for the `Signature` field to confirm it matches the Red Hat Lightwell public key.
+
+== Troubleshooting Guidance
+
+* **Sync Failures:** If synchronization fails, verify your Subscription Manager certificates. Lightwell content requires active entitlements.
+* **GPG Key Mismatch:** If packages fail to install, ensure that the `gpgcheck` parameter is set to `1` in the repository configuration and that the correct GPG key is imported into the host’s RPM database.
+* **Network Latency:** For large environments, use a Satellite Capsule to cache Lightwell content locally, reducing the load on the primary network gateway.

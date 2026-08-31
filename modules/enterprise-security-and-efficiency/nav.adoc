@@ -1,0 +1,4 @@
+* xref:enterprise-security-and-efficiency.adoc[]
+** xref:strengthening-the-open-source-supply-chain.adoc[]
+** xref:improving-operational-speed-for-enterprise-customers.adoc[]
+** xref:sales-and-technical-support-resources-for-red-hat-lightspeed.adoc[]

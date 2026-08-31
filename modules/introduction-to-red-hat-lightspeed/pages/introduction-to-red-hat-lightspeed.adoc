@@ -1,0 +1,12 @@
+#  Introduction to Red Hat Lightspeed
+
+= Introduction to Red Hat Lightspeed
+
+Red Hat Lightspeed represents the evolution of enterprise open source velocity, integrating the Lightwell framework to bridge the gap between upstream innovation and production-ready infrastructure. 
+
+Key aspects include:
+
+*   **Strategic Alignment:** Enhances the Red Hat product portfolio by streamlining the transition from open source projects to hardened, enterprise-grade software.
+*   **Velocity and Efficiency:** Focuses on accelerating the software supply chain, enabling organizations to deploy patches and updates with increased speed and security.
+*   **Ecosystem Integration:** Works across Red Hat Enterprise Linux and OpenShift to provide a unified, trusted path for managing dependencies and artifacts.
+*   **Enterprise Value:** Delivers a hardened security posture while reducing the operational bottlenecks associated with traditional patch management and infrastructure maintenance.

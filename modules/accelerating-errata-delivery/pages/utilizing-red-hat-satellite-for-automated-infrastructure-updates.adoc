@@ -1,0 +1,65 @@
+#  Utilizing Red Hat Satellite for automated infrastructure updates
+
+= Utilizing Red Hat Satellite for Automated Infrastructure Updates
+
+In an enterprise environment, the speed at which you can respond to vulnerabilities is directly proportional to your operational efficiency. Integrating **Red Hat Lightspeed** with **Red Hat Satellite** transforms the reactive patching cycle into a proactive, automated workflow. By leveraging Satellite, organizations can bridge the gap between "patch availability" and "patch deployment," ensuring infrastructure security across physical, virtual, and cloud environments.
+
+== The Role of Satellite in the Remediation Lifecycle
+
+Red Hat Satellite serves as the central management hub for your Red Hat Enterprise Linux (RHEL) infrastructure. When combined with Lightwell’s remediation intelligence, Satellite acts as the deployment engine that executes the updates identified by the Lightspeed workflow.
+
+Key advantages include:
+*   **Centralized Content Management:** Curate specific repositories, errata, and packages to ensure consistency across dev, test, and production environments.
+*   **Policy-Driven Compliance:** Automatically detect missing security updates and apply them based on predefined lifecycles.
+*   **Scale and Orchestration:** Orchestrate updates across heterogeneous environments, including bare metal, VMs, and cloud instances, ensuring that patch deployment occurs in a controlled, repeatable fashion.
+
+== Integrating Lightwell with Satellite
+
+To accelerate errata delivery, the integration process follows a streamlined pipeline:
+
+1.  **Vulnerability Ingestion:** Lightwell identifies a critical vulnerability and maps it to the necessary package update.
+2.  **Notification & Approval:** Through the Remediation Lifecycle Management service, the update is flagged for your specific infrastructure.
+3.  **Satellite Sync:** Satellite synchronizes the updated repositories, making the package available for deployment.
+4.  **Release Gate Promotion:** Use Satellite Content Views to promote the tested packages through your environment stages (Dev -> Test -> Staging -> Production).
+
+== Hands-on Lab: Configuring Automated Patching
+
+This lab demonstrates how to trigger an update deployment via Red Hat Satellite after a vulnerability has been identified by the Lightwell workflow.
+
+=== Prerequisites
+*   An active Red Hat Satellite instance with content hosts registered.
+*   The `satellite-maintain` and `hammer` CLI tools installed.
+*   Appropriate permissions to manage Content Views and Host Collections.
+
+=== Step 1: Create a Remediation Content View
+Create a Content View to manage the specific errata identified by the Lightwell process.
+
+[source,bash]
+----
+# Create a new content view for the patch cycle
+hammer content-view create --name "Security-Patch-Cycle" --organization "Default_Org"
+
+# Add the relevant repository to the content view
+hammer content-view add-repository --name "Security-Patch-Cycle" --product "RHEL" --repository "RHEL-8-x86_64-BaseOS"
+----
+
+=== Step 2: Apply Errata via Hammer CLI
+Once the Lightwell process reports a vulnerability, use the Satellite CLI to apply the specific errata to your target host collection.
+
+[source,bash]
+----
+# Identify the errata ID provided by Lightwell and apply it to a host collection
+hammer host-collection errata install --name "Production-Web-Servers" --errata "RHSA-2023:XXXX"
+----
+
+=== Step 3: Verify Deployment and Operational Visibility
+Monitor the status of the job in the Satellite dashboard.
+
+1.  Navigate to **Monitor > Jobs** in the Satellite UI.
+2.  Observe the status of the remote execution job.
+3.  The **Operational Visibility** service provided by Red Hat services will capture the success or failure of this file submission and update, providing you with a proactive report on your infrastructure's health.
+
+== Best Practices for Automation
+*   **Automate Release Gates:** Utilize Satellite Content View versions to ensure that "Promote through release gates" becomes a single-click action rather than a manual administrative burden.
+*   **Threshold Management:** Configure your Satellite "Subscription Manifest" to ensure that you are always entitled to the latest security updates identified by your Lightwell subscription.
+*   **Validation:** Always run a "dry-run" deployment on a test host collection before pushing updates to production, utilizing Satellite's `remote execution` capabilities to verify impact before full-scale rollout.

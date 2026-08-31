@@ -1,0 +1,9 @@
+#  Hands-on Lab
+
+= Hands-on Lab
+
+The hands-on lab provides practical experience in integrating Lightwell within your existing environment to accelerate infrastructure management. Key activities include:
+
+* **Workflow Configuration:** Setting up and optimizing Lightspeed workflows to align with Red Hat Enterprise Linux and OpenShift environments.
+* **Rapid Deployment Simulation:** Executing simulated scenarios to demonstrate how Lightwell tools reduce patch deployment time.
+* **Infrastructure Integration:** Utilizing Red Hat Satellite to automate update processes and streamline operational tasks.
